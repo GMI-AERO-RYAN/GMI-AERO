@@ -134,6 +134,7 @@
         <select id="fMatType">
           <option value="Standard">Standard</option>
           <option value="Stretchable">Stretchable</option>
+          <option value="Autonome">Autonome</option>
         </select>
       </div>
       <div>
@@ -746,7 +747,7 @@ function generateAutoName(){
   const zones = document.getElementById('fZones').value;
   const voltage = document.getElementById('fVoltage').value;
 
-  const cLetter = matType === 'Stretchable' ? 'C' : '';
+  const cLetter = matType === 'Stretchable' ? 'C' : (matType === 'Autonome' ? 'A' : '');
 
   let sizeBlock = '';
   if(shape === 'round'){
@@ -1650,12 +1651,14 @@ function renderRecap(){
   const lowStockCount = filtered.filter(it => (Number(it.qty)||0) <= 0).length;
   const standardCount = filtered.filter(it => it.matType === 'Standard').length;
   const stretchCount = filtered.filter(it => it.matType === 'Stretchable').length;
+  const autonomeCount = filtered.filter(it => it.matType === 'Autonome').length;
 
   document.getElementById('recapStats').innerHTML = `
     <div class="stat-card"><div class="stat-value">${filtered.length}</div><div class="stat-label">Article${filtered.length>1?'s':''}</div></div>
     <div class="stat-card"><div class="stat-value">${totalQty}</div><div class="stat-label">Quantité totale</div></div>
     <div class="stat-card"><div class="stat-value">${standardCount}</div><div class="stat-label">Standard</div></div>
     <div class="stat-card"><div class="stat-value">${stretchCount}</div><div class="stat-label">Stretchable</div></div>
+    <div class="stat-card"><div class="stat-value">${autonomeCount}</div><div class="stat-label">Autonome</div></div>
     <div class="stat-card" style="${lowStockCount>0?'border-color:var(--danger);':''}"><div class="stat-value" style="${lowStockCount>0?'color:var(--danger);':''}">${lowStockCount}</div><div class="stat-label">Stock à 0</div></div>
   `;
 
