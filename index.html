@@ -135,6 +135,7 @@
           <option value="Standard">Standard</option>
           <option value="Stretchable">Stretchable</option>
           <option value="Autonome">Autonome</option>
+          <option value="ATEX">ATEX</option>
         </select>
       </div>
       <div>
@@ -662,7 +663,7 @@ function hideForm(){
 }
 
 // --- Génération automatique du nom selon la syntaxe GMI HB ---
-// GMI (fixe) + HB (fixe) + C si Stretchable (rien si Standard)
+// GMI (fixe) + HB (fixe) + lettre de type : C = Stretchable, A = Autonome, H = ATEX (rien si Standard)
 // + taille : en cm -> 3 chiffres par dimension (ex: 20cm -> "020"), en pouces -> 2 chiffres par dimension
 // (rectangulaire = longueur puis largeur concaténées, ronde = diamètre seul)
 // + "-" + nombre de zones + "Z"  + "-" + premier chiffre du voltage
@@ -747,7 +748,10 @@ function generateAutoName(){
   const zones = document.getElementById('fZones').value;
   const voltage = document.getElementById('fVoltage').value;
 
-  const cLetter = matType === 'Stretchable' ? 'C' : (matType === 'Autonome' ? 'A' : '');
+  // Lettre de type : C = Stretchable, A = Autonome, H = ATEX, rien = Standard
+  const cLetter = matType === 'Stretchable' ? 'C'
+    : (matType === 'Autonome' ? 'A'
+    : (matType === 'ATEX' ? 'H' : ''));
 
   let sizeBlock = '';
   if(shape === 'round'){
@@ -1652,6 +1656,7 @@ function renderRecap(){
   const standardCount = filtered.filter(it => it.matType === 'Standard').length;
   const stretchCount = filtered.filter(it => it.matType === 'Stretchable').length;
   const autonomeCount = filtered.filter(it => it.matType === 'Autonome').length;
+  const atexCount = filtered.filter(it => it.matType === 'ATEX').length;
 
   document.getElementById('recapStats').innerHTML = `
     <div class="stat-card"><div class="stat-value">${filtered.length}</div><div class="stat-label">Article${filtered.length>1?'s':''}</div></div>
@@ -1659,6 +1664,7 @@ function renderRecap(){
     <div class="stat-card"><div class="stat-value">${standardCount}</div><div class="stat-label">Standard</div></div>
     <div class="stat-card"><div class="stat-value">${stretchCount}</div><div class="stat-label">Stretchable</div></div>
     <div class="stat-card"><div class="stat-value">${autonomeCount}</div><div class="stat-label">Autonome</div></div>
+    <div class="stat-card"><div class="stat-value">${atexCount}</div><div class="stat-label">ATEX</div></div>
     <div class="stat-card" style="${lowStockCount>0?'border-color:var(--danger);':''}"><div class="stat-value" style="${lowStockCount>0?'color:var(--danger);':''}">${lowStockCount}</div><div class="stat-label">Stock à 0</div></div>
   `;
 
